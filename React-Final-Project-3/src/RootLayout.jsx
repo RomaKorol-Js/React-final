@@ -4,19 +4,29 @@ export default function RootLayout() {
   return (
     <div className="site">
       <header className="site-header">
-        <Link className="Main site-nav" to="/">
+        <Link className="site-brand" to="/">
           Main
         </Link>
-        <nav aria-label="Main navigation" className="site-nav-wrapper">
+        <nav aria-label="Main navigation">
           <ul className="site-nav">
             <li>
-              <NavLink to="/">Main</NavLink>
+              <ul className="site-nav-group">
+                <li>
+                  <NavLink to="/classes">Classes</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/equipment">Equipment</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/monsters">Monsters</NavLink>
+                </li>
+                <li>
+                  <NavLink to="/spells">Spells</NavLink>
+                </li>
+              </ul>
             </li>
             <li>
-              <NavLink to="/Categories">Categories</NavLink>
-            </li>
-            <li>
-              <NavLink to="/info">info</NavLink>
+              <NavLink to="/info">Info</NavLink>
             </li>
           </ul>
         </nav>

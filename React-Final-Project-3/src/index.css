@@ -15,7 +15,7 @@ body {
 }
 
 #root {
-  max-width: 90%;
+  max-width: 95%;
   margin: 0 auto;
   padding: 24px 16px 56px;
 }
@@ -52,11 +52,6 @@ ul {
   list-style: none;
 }
 
-.site {
-  display: grid;
-  gap: 240px;
-}
-
 .site-header {
   display: flex;
   flex-wrap: wrap;
@@ -70,18 +65,16 @@ ul {
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
 }
 
 .site-nav a,
 .site-nav button {
   display: inline-block;
   padding: 6px 12px;
-  border: 0;
+  /* gap: 6px; */
+  border: solid #0bb2ff17;
   border-radius: 8px;
-  background: none;
-  color: inherit;
-  font: inherit;
   text-decoration: none;
   cursor: pointer;
   color: #0bb2ff;
@@ -89,4 +82,9 @@ ul {
 .site-nav a:hover,
 .site-nav button:hover {
   color: rgb(76, 225, 76);
+}
+.site-nav-group {
+  display: flex;
+  padding-right: 16px;
+  gap: 6px;
 }
