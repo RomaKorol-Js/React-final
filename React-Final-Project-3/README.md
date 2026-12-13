@@ -22,6 +22,6 @@ That project will containe easy way to search info for DnD, no matter what it is
 To use project
 use `cd React-Final-Project-3`
 then use `npm run dev`
-and in the end go to the link `http://localhost:5173/` or link to vercel `` when it will be ready
+and in the end go to the link `http://localhost:5173/` or link to vercel `https://react-final-dnd.vercel.app/`
 
 Project use Api from `https://www.dnd5eapi.co/`
