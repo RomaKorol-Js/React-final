@@ -1,8 +1,13 @@
 import { useForm } from "react-hook-form";
 import { type LoginFormFields, loginSchema } from "../../schemas/LoginSchemas";
+import { useAuth } from "../../hooks/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
+interface LoginFormProps {
+  onSuccess?: () => void;
+}
 
-export function LoginForm() {
+export function LoginForm({ onSuccess }: LoginFormProps) {
+  const { login, error, isLoading } = useAuth();
   const {
     register,
     handleSubmit,
@@ -11,8 +16,13 @@ export function LoginForm() {
     resolver: zodResolver(loginSchema),
   });
 
-  const onSubmit = (data: LoginFormFields) => {
-    console.log("Login:", data);
+  const onSubmit = async (data: LoginFormFields) => {
+    try {
+      await login(data);
+      onSuccess?.();
+    } catch {
+      //
+    }
   };
 
   return (
@@ -36,8 +46,14 @@ export function LoginForm() {
           )}
         </div>
 
-        <button className="submitBtn" type="submit">
-          Увійти
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button className="submitBtn" type="submit" disabled={isLoading}>
+          {isLoading ? "Вхід..." : "Увійти"}
         </button>
       </form>
     </section>

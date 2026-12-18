@@ -4,8 +4,14 @@ import {
   registerSchema,
 } from "../../schemas/LoginSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useAuth } from "../../hooks/useAuth";
 
-export function RegisterForm() {
+interface RegisterFormProps {
+  onRegistered?: () => void;
+}
+
+export function RegisterForm({ onRegistered }: RegisterFormProps) {
+  const { register: registerUser, error, isLoading } = useAuth();
   const {
     register,
     handleSubmit,
@@ -14,8 +20,13 @@ export function RegisterForm() {
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = (data: RegisterFormFields) => {
-    console.log("Register:", data);
+  const onSubmit = async (data: RegisterFormFields) => {
+    try {
+      await registerUser(data);
+      onRegistered?.();
+    } catch {
+      //
+    }
   };
 
   return (
@@ -45,8 +56,14 @@ export function RegisterForm() {
           )}
         </div>
 
-        <button className="submitBtn" type="submit">
-          Зареєструватися
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+
+        <button className="submitBtn" type="submit" disabled={isLoading}>
+          {isLoading ? "Реєстрація..." : "Зареєструватися"}
         </button>
       </form>
     </section>

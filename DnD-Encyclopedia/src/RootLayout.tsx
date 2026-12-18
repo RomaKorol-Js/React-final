@@ -1,13 +1,18 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { useEffect } from "react";
+import { NavLink, Outlet } from "react-router";
+import { useAuth } from "./shared/hooks/useAuth";
 
 export default function RootLayout() {
+  const { fetchUserData, isAuthenticated, logout } = useAuth();
+
+  useEffect(() => {
+    void fetchUserData();
+  }, []);
+
   return (
     <div className="site">
       <header className="site-header">
-        <Link className="site-brand" to="/">
-          Main
-        </Link>
-        <nav aria-label="Main navigation">
+        <nav aria-label="Main navigation" className="site-main-nav">
           <ul className="site-nav">
             <li>
               <ul className="site-nav-group">
@@ -26,7 +31,13 @@ export default function RootLayout() {
               </ul>
             </li>
             <li>
-              <NavLink to="/Auth">AuthPage</NavLink>
+              {isAuthenticated ? (
+                <button type="button" onClick={() => void logout()}>
+                  Logout
+                </button>
+              ) : (
+                <NavLink to="/auth">Login</NavLink>
+              )}
             </li>
           </ul>
         </nav>

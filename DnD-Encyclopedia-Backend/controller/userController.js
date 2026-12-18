@@ -84,6 +84,15 @@ export const loginUser = async (req, res) => {
   }
 };
 
+export const logout = async (req, res) => {
+  try {
+    res.clearCookie("jwt");
+    return res.status(200).json({ message: "Logged out" });
+  } catch (e) {
+    return res.status(400).json({ message: "Token is not cleared" });
+  }
+};
+
 export const getMe = async (req, res) => {
   try {
     return res.status(200).json(req.user);

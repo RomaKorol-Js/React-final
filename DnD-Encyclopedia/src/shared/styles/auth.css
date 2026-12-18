@@ -31,9 +31,13 @@
     background-color 0.15s ease;
 }
 
-.tab:hover {
+.tab:hover:not(:disabled) {
   color: rgb(76 225 76);
   border-color: rgb(76 225 76 / 0.45);
+}
+
+.tabIsNotActive {
+  opacity: 0.9;
 }
 
 .tabActive {
@@ -103,7 +107,12 @@
     background-color 0.15s ease;
 }
 
-.submitBtn:hover {
+.submitBtn:hover:not(:disabled) {
   color: rgb(76 225 76);
   border-color: rgb(76 225 76 / 0.6);
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

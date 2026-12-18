@@ -1,12 +1,23 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router";
 import { LoginForm } from "./LoginForm";
 import { RegisterForm } from "./RegisterForm";
+import type { AppDispatch } from "../../store/store";
 import "../../styles/auth.css";
+import { setUserError } from "../../redux/user/userSlicer";
 
 type AuthMode = "login" | "register";
 
 export default function AuthPage() {
   const [mode, setMode] = useState<AuthMode>("login");
+  const dispatch = useDispatch<AppDispatch>();
+  const navigate = useNavigate();
+
+  const switchMode = (nextMode: AuthMode) => {
+    dispatch(setUserError(null));
+    setMode(nextMode);
+  };
 
   return (
     <div className="authWrapper">
@@ -17,7 +28,7 @@ export default function AuthPage() {
           aria-selected={mode === "login"}
           disabled={mode === "login"}
           className={`tab ${mode === "login" ? "tabActive" : "tabIsNotActive"}`}
-          onClick={() => setMode("login")}
+          onClick={() => switchMode("login")}
         >
           Login
         </button>
@@ -27,16 +38,16 @@ export default function AuthPage() {
           aria-selected={mode === "register"}
           disabled={mode === "register"}
           className={`tab ${mode === "register" ? "tabActive" : "tabIsNotActive"}`}
-          onClick={() => setMode("register")}
+          onClick={() => switchMode("register")}
         >
           Register
         </button>
       </div>
 
       {mode === "login" ? (
-        <LoginForm key="login" />
+        <LoginForm key="login" onSuccess={() => navigate("/")} />
       ) : (
-        <RegisterForm key="register" />
+        <RegisterForm key="register" onRegistered={() => switchMode("login")} />
       )}
     </div>
   );
