@@ -1,11 +1,11 @@
-import RootLayout from "./RootLayout.jsx";
+import RootLayout from "./RootLayout.js";
 import HydrateFallback from "./shared/components/HydrateFallback.jsx";
 import NotFoundPage from "./shared/components/NotFoundPage.jsx";
 import SpellsPage from "./main/pages/spells/SpellsPage.jsx";
 import MonsterPage from "./main/pages/monsters/MonsterPage.jsx";
 import ClassesPage from "./main/pages/classes/ClassesPage.jsx";
 import EquipmentPage from "./main/pages/equipment/EquipmentPage.jsx";
-import InfoPage from "./shared/components/InfoPage.jsx";
+import AuthPage from "./shared/components/Auth/AuthPage.jsx";
 export const routes = [
   {
     path: "/",
@@ -23,7 +23,7 @@ export const routes = [
         Component: ClassesPage,
       },
       { path: "equipment", Component: EquipmentPage },
-      { path: "info", Component: InfoPage },
+      { path: "Auth", Component: AuthPage },
     ],
   },
   { path: "*", Component: NotFoundPage },

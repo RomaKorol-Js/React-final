@@ -26,7 +26,7 @@ export default function RootLayout() {
               </ul>
             </li>
             <li>
-              <NavLink to="/info">Info</NavLink>
+              <NavLink to="/Auth">AuthPage</NavLink>
             </li>
           </ul>
         </nav>

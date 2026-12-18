@@ -1,0 +1,109 @@
+.authWrapper {
+  max-width: 520px;
+  width: 100%;
+  margin: 44px auto 0;
+  padding: 32px 36px;
+  border-radius: 14px;
+  background: #2b282f;
+  border: 1px solid #0bb2ff2e;
+  color: #eef2f6;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.tab {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 1px solid #0bb2ff3a;
+  background: transparent;
+  color: #0bb2ff;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.tab:hover {
+  color: rgb(76 225 76);
+  border-color: rgb(76 225 76 / 0.45);
+}
+
+.tabActive {
+  background: #0bb2ff1f;
+  border-color: #0bb2ff;
+  color: #ffffff;
+  cursor: default;
+}
+
+.card h1 {
+  margin-bottom: 22px;
+  color: #ffffff;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.95rem;
+  color: #d6dde6;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #525866;
+  background: #363636;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #0bb2ff;
+}
+
+.error {
+  color: #ff7b7b;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #0bb2ff66;
+  background: #0bb2ff24;
+  color: #0bb2ff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.submitBtn:hover {
+  color: rgb(76 225 76);
+  border-color: rgb(76 225 76 / 0.6);
+}
