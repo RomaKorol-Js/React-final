@@ -42,13 +42,14 @@ export interface SpellDetail extends Spell {
   subclasses: ApiRef[];
   updated_at: string;
 }
-export const getSpell = async () => {
-  const { data } = await externalAxios.get<SpellList>("/api/2014/spells");
+export const getSpell = async (signal?: AbortSignal) => {
+  const { data } = await externalAxios.get<SpellList>("/api/2014/spells", { signal });
   return data.results;
 };
-export const getSpellDetail = async (index: string) => {
+export const getSpellDetail = async (index: string, signal?: AbortSignal) => {
   const { data } = await externalAxios.get<SpellDetail>(
     `/api/2014/spells/${index}`,
+    { signal }
   );
   return data;
 };

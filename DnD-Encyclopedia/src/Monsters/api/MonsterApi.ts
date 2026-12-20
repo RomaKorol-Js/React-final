@@ -54,13 +54,16 @@ export interface MonsterDetail extends Monster {
   updated_at: string;
 }
 
-export const getMonster = async () => {
-  const { data } = await externalAxios.get<MonsterList>("/api/2014/monsters");
+export const getMonster = async (signal?: AbortSignal) => {
+  const { data } = await externalAxios.get<MonsterList>("/api/2014/monsters", {
+    signal,
+  });
   return data.results;
 };
-export const getMonsterDetail = async (index: string) => {
+export const getMonsterDetail = async (index: string, signal?: AbortSignal) => {
   const { data } = await externalAxios.get<MonsterDetail>(
     `/api/2014/monsters/${index}`,
+    { signal },
   );
   return data;
 };

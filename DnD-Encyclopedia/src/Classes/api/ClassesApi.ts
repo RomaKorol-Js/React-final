@@ -42,13 +42,16 @@ export interface ClassDetail extends Class {
   updated_at: string;
 }
 
-export const getClass = async () => {
-  const { data } = await externalAxios.get<ClassList>("/api/2014/classes");
+export const getClass = async (signal?: AbortSignal) => {
+  const { data } = await externalAxios.get<ClassList>("/api/2014/classes", {
+    signal,
+  });
   return data.results;
 };
-export const getClassDetail = async (index: string) => {
+export const getClassDetail = async (index: string, signal?: AbortSignal) => {
   const { data } = await externalAxios.get<ClassDetail>(
     `/api/2014/classes/${index}`,
+    { signal },
   );
   return data;
 };

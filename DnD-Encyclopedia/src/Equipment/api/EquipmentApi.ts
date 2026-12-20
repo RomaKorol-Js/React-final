@@ -51,16 +51,21 @@ export interface EquipmentDetail extends Equipment {
   updated_at: string;
 }
 
-export const getEquipment = async () => {
+export const getEquipment = async (signal?: AbortSignal) => {
   const { data } = await externalAxios.get<EquipmentList>(
     "/api/2014/equipment",
+    { signal },
   );
   return data.results;
 };
 
-export const getEquipmentDetail = async (index: string) => {
+export const getEquipmentDetail = async (
+  index: string,
+  signal?: AbortSignal,
+) => {
   const { data } = await externalAxios.get<EquipmentDetail>(
     `/api/2014/equipment/${index}`,
+    { signal },
   );
   return data;
 };
