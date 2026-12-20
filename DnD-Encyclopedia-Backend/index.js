@@ -6,17 +6,23 @@ import { initDb } from "./config/db.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3030;
-
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:5174",
-  process.env.CLIENT_URL,
-].filter((origin) => Boolean(origin));
+const allowedOrigins = new Set(
+  ["http://localhost:5173", "http://localhost:5174", process.env.CLIENT_URL]
+    .filter(Boolean)
+    .map((url) => url.replace(/\/+$/, "")),
+);
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json());
