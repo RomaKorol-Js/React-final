@@ -6,19 +6,27 @@ import { initDb } from "./config/db.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3030;
+const normalizeOrigin = (value) => value?.trim().replace(/\/+$/, "");
+
 const allowedOrigins = new Set(
-  ["http://localhost:5173", "http://localhost:5174", process.env.CLIENT_URL]
-    .filter(Boolean)
-    .map((url) => url.replace(/\/+$/, "")),
+  [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://dnd-encyclopedia.vercel.app",
+    process.env.CLIENT_URL,
+  ]
+    .map(normalizeOrigin)
+    .filter(Boolean),
 );
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.has(normalizeOrigin(origin))) {
         return callback(null, true);
       }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
+      return callback(null, false);
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
