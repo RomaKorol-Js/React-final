@@ -2,10 +2,15 @@ import pg from "pg";
 
 const { Pool } = pg;
 
-const URL = "postgresql://admin:admin@localhost:5432/auth_db";
+const connectionString = process.env.DATABASE_URL;
+const isLocal =
+  !connectionString ||
+  connectionString.includes("localhost") ||
+  connectionString.includes("127.0.0.1");
 
 export const pool = new Pool({
-  connectionString: URL,
+  connectionString,
+  ssl: isLocal ? false : { rejectUnauthorized: false },
 });
 
 export async function initDb() {
