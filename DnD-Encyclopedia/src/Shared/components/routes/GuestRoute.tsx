@@ -10,7 +10,7 @@ export function GuestRoute({ children }: { children?: ReactNode }) {
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/monsters" replace />;
+    return <Navigate to="/monster" replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;

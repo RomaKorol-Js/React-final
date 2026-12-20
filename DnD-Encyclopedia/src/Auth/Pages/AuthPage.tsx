@@ -20,7 +20,7 @@ export default function AuthPage() {
 
   return (
     <div className="authWrapper">
-      <div className="tabs" role="tablist" aria-label="Authentication mode">
+      <div className="tabs" role="tablist">
         <button
           type="button"
           role="tab"

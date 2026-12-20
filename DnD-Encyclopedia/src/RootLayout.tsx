@@ -17,26 +17,40 @@ export default function RootLayout() {
             <li>
               <ul className="site-nav-group">
                 <li>
-                  <NavLink to="/classes">Classes</NavLink>
+                  <NavLink aria-label="List with classes" to="/classes">
+                    Classes
+                  </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/equipment">Equipment</NavLink>
+                  <NavLink aria-label="List with equipment" to="/equipment">
+                    Equipment
+                  </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/monster">Monsters</NavLink>
+                  <NavLink aria-label="List with monsters" to="/monster">
+                    Monsters
+                  </NavLink>
                 </li>
                 <li>
-                  <NavLink to="/spells">Spells</NavLink>
+                  <NavLink aria-label="List with spells" to="/spells">
+                    Spells
+                  </NavLink>
                 </li>
               </ul>
             </li>
             <li>
               {isAuthenticated ? (
-                <button type="button" onClick={() => void logout()}>
+                <button
+                  aria-label="Logout"
+                  type="button"
+                  onClick={() => void logout()}
+                >
                   Logout
                 </button>
               ) : (
-                <NavLink to="/auth">Login</NavLink>
+                <NavLink aria-label="Login" to="/auth">
+                  Login
+                </NavLink>
               )}
             </li>
           </ul>

@@ -12,11 +12,11 @@ export default function SpellDescriptionComponent({
       <h2>Description</h2>
       <ul className="detail-list">
         {item.desc.map((paragraph, i) => (
-          <div key={i}>
+          <li key={i}>
             <span className="Hightlight">Part:&nbsp;</span>
             <span>{i + 1}</span>
-            <li key={i}>{paragraph}</li>
-          </div>
+            <p>{paragraph}</p>
+          </li>
         ))}
       </ul>
 

@@ -54,7 +54,9 @@ export default function ItemsPageListComponent<T extends ListItem>({
     return (
       <section aria-busy="true">
         <p className="loading-handler">Loading...</p>
-        <button onClick={handleAbort}>Stop loading</button>
+        <button className="Basic-button" onClick={handleAbort}>
+          Stop loading
+        </button>
       </section>
     );
   }

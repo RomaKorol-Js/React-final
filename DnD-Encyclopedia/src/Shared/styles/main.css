@@ -26,7 +26,7 @@
 }
 
 .Hightlight {
-  color: #ff4d4d;
+  color: #fe5353
 }
 .detail-card h2 {
   margin-bottom: 10px;
@@ -117,4 +117,16 @@
 .list-status {
   color: #2e8cff;
   font-size: 30px;
+}
+
+.Basic-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid #0bb2ff17;
+  background-color: #2b282f;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  color: #0bb2ff;
 }
