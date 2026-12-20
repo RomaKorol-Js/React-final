@@ -85,3 +85,47 @@ then use `nodemon index.js`
 and in the end go to the link `http://localhost:5173/` or link to vercel `https://dnd-encyclopedia.vercel.app/equipment`
 
 Project use Api from `https://www.dnd5eapi.co/`
+
+## Diagram for E
+
+```mermaid
+flowchart TD
+  App --> RootLayout
+
+  RootLayout --> AuthPage
+  AuthPage --> LoginForm
+  AuthPage --> RegisterForm
+
+  RootLayout --> ClassesPage
+  ClassesPage --> ItemsPageListComponent["ItemsPageListComponent × N"]
+
+  RootLayout --> SingleClassPage
+  SingleClassPage --> ClassDetailComponent
+  SingleClassPage --> ClassProficienciesComponent
+  SingleClassPage --> ClassSpellComponent
+
+  RootLayout --> EquipmentPage
+  EquipmentPage --> ItemsPageListComponent
+
+  RootLayout --> SingleEquipmentPage
+  SingleEquipmentPage --> EquipmentDetailsBoxComponent
+  SingleEquipmentPage --> EquipmentsCategoriesComponent
+  SingleEquipmentPage --> EquipmentStatsComponent
+
+  RootLayout --> MonsterPage
+  MonsterPage --> ItemsPageListComponent
+
+  RootLayout --> SingleMonstersPage
+  SingleMonstersPage --> ActionComponent
+  SingleMonstersPage --> SpecialStatsComponent
+  SingleMonstersPage --> StatsComponent
+  SingleMonstersPage --> StatsRowComponent
+
+  RootLayout --> SpellsPage
+  SpellsPage --> ItemsPageListComponent
+
+  RootLayout --> SingleSpellsPage
+  SingleSpellsPage --> SpellDescriptionComponent
+  SingleSpellsPage --> SpellSlotsComponent
+  SingleSpellsPage --> SpellStatsComponent
+```
