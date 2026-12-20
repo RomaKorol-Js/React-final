@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "../../shared/styles/main.css";
+import "../../Shared/styles/main.css";
 import { getSpellDetail, type SpellDetail } from "../api/SpellApi";
 import SpellStatsComponent from "../components/SpellStatsComponent";
 import SpellSlotsComponent from "../components/SpellSlotsComponent";

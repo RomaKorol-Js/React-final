@@ -5,7 +5,7 @@ import { LoginForm } from "../components/LoginForm";
 import type { AppDispatch } from "../../Shared/store/store";
 import { setUserError } from "../../Shared/redux/user/userSlicer";
 import { RegisterForm } from "../components/RegisterForm";
-import "../../shared/styles/auth.css";
+import "../../Shared/styles/auth.css";
 type AuthMode = "login" | "register";
 
 export default function AuthPage() {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "../../shared/styles/main.css";
+import "../../Shared/styles/main.css";
 import { getMonsterDetail, type MonsterDetail } from "../api/MonsterApi";
 import StatsComponent from "../components/StatsComponent.tsx";
 import SpecialStatsComponent from "../components/SpecialStatsComponent";

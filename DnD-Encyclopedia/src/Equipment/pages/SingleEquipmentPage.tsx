@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "../../shared/styles/main.css";
+import "../../Shared/styles/main.css";
 import { getEquipmentDetail, type EquipmentDetail } from "../api/EquipmentApi";
 import EquipmentStatsComponent from "../components/EquipmentStatsComponent";
 import EquipmentCategoriesComponent from "../components/EquipmentsCategoriesComponent";

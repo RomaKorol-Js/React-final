@@ -1,17 +1,17 @@
-import RootLayout from "./RootLayout.js";
-import HydrateFallback from "./Shared/components/routes/HydrateFallback.js";
-import NotFoundPage from "./Shared/components/routes/NotFoundPage.js";
-import ClassesPage from "./Classes/pages/ClassesPage.js";
-import { GuestRoute } from "./Shared/components/routes/GuestRoute.js";
-import { ProtectedRoute } from "./Shared/components/routes/ProtectedRoute.js";
-import MonsterPage from "./Monsters/pages/MonsterPage.js";
-import SpellsPage from "./Spells/pages/SpellsPage.js";
-import EquipmentPage from "./Equipment/pages/EquipmentPage.js";
-import SingleMonstersPage from "./Monsters/pages/SingleMonstersPage.js";
-import SingleSpellsPage from "./Spells/pages/SingleSpellsPage.js";
-import SingleClassesPage from "./Classes/pages/SingleClassPage.js";
-import SingleEquipmentPage from "./Equipment/pages/SingleEquipmentPage.js";
-import AuthPage from "./Auth/Pages/AuthPage.js";
+import RootLayout from "./RootLayout";
+import HydrateFallback from "./Shared/components/routes/HydrateFallback";
+import NotFoundPage from "./Shared/components/routes/NotFoundPage";
+import ClassesPage from "./Classes/pages/ClassesPage.tsx";
+import { GuestRoute } from "./Shared/components/routes/GuestRoute";
+import { ProtectedRoute } from "./Shared/components/routes/ProtectedRoute";
+import MonsterPage from "./Monsters/pages/MonsterPage";
+import SpellsPage from "./Spells/pages/SpellsPage";
+import EquipmentPage from "./Equipment/pages/EquipmentPage";
+import SingleMonstersPage from "./Monsters/pages/SingleMonstersPage";
+import SingleSpellsPage from "./Spells/pages/SingleSpellsPage";
+import SingleClassesPage from "./Classes/pages/SingleClassPage";
+import SingleEquipmentPage from "./Equipment/pages/SingleEquipmentPage";
+import AuthPage from "./Auth/Pages/AuthPage";
 
 export const routes = [
   {
