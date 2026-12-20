@@ -1,12 +1,12 @@
 import axios from "axios";
 
 export const publicAxios = axios.create({
-  baseURL: "http://localhost:3030",
+  baseURL: "https://dnd-encyclopedia-backend.onrender.com",
   withCredentials: true,
 });
 
 export const privateAxios = axios.create({
-  baseURL: "http://localhost:3030",
+  baseURL: "https://dnd-encyclopedia-backend.onrender.com",
   withCredentials: true,
 });
 
