@@ -73,7 +73,6 @@ export const loginUser = async (req, res) => {
       httpOnly: true,
       secure: false,
       sameSite: "none",
-      sameSite: "Lax",
       maxAge: 259200000,
     });
 
