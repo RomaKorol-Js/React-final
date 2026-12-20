@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 export const publicAxios = axios.create({
@@ -11,4 +10,7 @@ export const privateAxios = axios.create({
   withCredentials: true,
 });
 
-privateAxios.defaults.withCredentials = true;
+export const externalAxios = axios.create({
+  baseURL: "https://www.dnd5eapi.co",
+  withCredentials: false,
+});

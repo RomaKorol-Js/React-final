@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Outlet } from "react-router";
-import { useAuth } from "./shared/hooks/useAuth";
+import { useAuth } from "./Auth/hooks/useAuth";
 
 export default function RootLayout() {
   const { fetchUserData, isAuthenticated, logout } = useAuth();
@@ -23,7 +23,7 @@ export default function RootLayout() {
                   <NavLink to="/equipment">Equipment</NavLink>
                 </li>
                 <li>
-                  <NavLink to="/monsters">Monsters</NavLink>
+                  <NavLink to="/monster">Monsters</NavLink>
                 </li>
                 <li>
                   <NavLink to="/spells">Spells</NavLink>

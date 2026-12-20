@@ -73,3 +73,17 @@ export default defineConfig([
 ])
 
 ```
+## Project info. That final project for course of React
+
+That project will containe easy way to search info for DnD, no matter what it is spell, monster, class, equipment
+
+To use project
+use `cd DnD-Encyclopedia`
+then use `npm run dev`
+and in other page of terminal use `cd DnD-Encyclopedia-Backend`
+then use `nodemon index.js`
+
+and in the end go to the link `http://localhost:5173/` or link to vercel ``
+
+Project use Api from `https://www.dnd5eapi.co/`
+
