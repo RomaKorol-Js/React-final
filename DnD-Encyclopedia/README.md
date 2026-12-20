@@ -86,7 +86,7 @@ and in the end go to the link `http://localhost:5173/` or link to vercel `https:
 
 Project use Api from `https://www.dnd5eapi.co/`
 
-## Diagram for E
+## Diagram from mermaid for to show our components
 
 ```mermaid
 flowchart TD

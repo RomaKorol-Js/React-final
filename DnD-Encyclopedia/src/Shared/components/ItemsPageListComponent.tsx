@@ -8,7 +8,6 @@ interface ListItem {
 }
 
 interface ItemsPageListComponentProps<T extends ListItem> {
-  title: string;
   basePath: string;
   fetcher: () => Promise<T[]>;
 }
@@ -19,10 +18,43 @@ export default function ItemsPageListComponent<T extends ListItem>({
 }: ItemsPageListComponentProps<T>) {
   const [items, setItems] = useState<T[]>([]);
 
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
-    fetcher().then((data) => setItems(data));
+    fetcher()
+      .then((data) => {
+        setItems(data);
+        setIsLoading(false);
+      })
+      .catch((err: unknown) => {
+        setIsLoading(false);
+        setError(err instanceof Error ? err.message : "Failed to load items");
+      });
   }, [fetcher]);
 
+  if (isLoading) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading...</p>
+      </section>
+    );
+  }
+  if (error) {
+    return (
+      <section className="list-page" role="alert">
+        <p className="list-status">{error}</p>
+      </section>
+    );
+  }
+
+  if (items.length === 0) {
+    return (
+      <section className="list-page">
+        <p className="list-status">this array have no items</p>
+      </section>
+    );
+  }
   return (
     <section className="list-page">
       <ul className="list-grid">

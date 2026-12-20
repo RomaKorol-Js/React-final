@@ -4,7 +4,6 @@ import { getEquipment, type Equipment } from "../api/EquipmentApi";
 function EquipmentPage() {
   return (
     <ItemsPageListComponent<Equipment>
-      title="Equipment"
       basePath="/equipment"
       fetcher={getEquipment}
     />

@@ -2,13 +2,7 @@ import ItemsPageListComponent from "../../Shared/components/ItemsPageListCompone
 import { getSpell, type Spell } from "../api/SpellApi";
 
 function SpellsPage() {
-  return (
-    <ItemsPageListComponent<Spell>
-      title="Spells"
-      basePath="/spell"
-      fetcher={getSpell}
-    />
-  );
+  return <ItemsPageListComponent<Spell> basePath="/spell" fetcher={getSpell} />;
 }
 
 export default SpellsPage;

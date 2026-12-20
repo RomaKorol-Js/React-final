@@ -9,13 +9,48 @@ import EquipmentDetailsBoxComponent from "../components/EquipmentDetailsBoxCompo
 export default function SingleEquipmentPage() {
   const { index } = useParams();
   const [item, setItem] = useState<EquipmentDetail | null>(null);
-
+  
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     if (!index) return;
-    getEquipmentDetail(index).then(setItem);
+
+    getEquipmentDetail(index)
+      .then((data) => {
+        setItem(data);
+        setIsLoading(false);
+      })
+      .catch((err: unknown) => {
+        setIsLoading(false);
+        setError(
+          err instanceof Error ? err.message : "Failed to load Equipment",
+        );
+      });
   }, [index]);
 
-  if (!item) return <p>Loading...</p>;
+  if (isLoading) {
+    return (
+      <section className="detail-page" aria-busy="true">
+        <p className="loading-handler">Loading...</p>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="detail-page" role="alert">
+        <p className="list-status">{error}</p>
+      </section>
+    );
+  }
+
+  if (!item) {
+    return (
+      <section className="detail-page">
+        <p className="list-status">Equipment not found</p>
+      </section>
+    );
+  }
 
   return (
     <section className="detail-page">

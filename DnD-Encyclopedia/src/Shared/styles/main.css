@@ -4,6 +4,13 @@
   gap: 16px;
   margin-top: 24px;
 }
+.loading-handler {
+  font-size: 50px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 .detail-grid {
   display: grid;
@@ -108,5 +115,6 @@
 }
 
 .list-status {
-  color: #b7c2cf;
+  color: #2e8cff;
+  font-size: 30px;
 }
