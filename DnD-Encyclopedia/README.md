@@ -86,6 +86,52 @@ and in the end go to the link `http://localhost:5173/` or link to vercel `https:
 
 Project use Api from `https://www.dnd5eapi.co/`
 
+## Diagram from mermaid to show data flow
+
+```mermaid
+flowchart
+  API5e[(dnd5eapi.co)] -->|JSON| MonsterApi
+  MonsterApi -->|Monster| MonsterPage
+  MonsterPage --> ItemsPageListComponent
+  MonsterApi -->|MonsterDetail| DetailPage
+  DetailPage --> StatsComponent
+  DetailPage --> SpecialStatsComponent
+  DetailPage --> ActionsComponent
+
+  API5e -->|JSON| EquipmentApi
+  EquipmentApi -->|Equipment| EquipmentPage
+  EquipmentPage --> ItemsPageListComponent
+  EquipmentApi -->|EquipmentDetails| SingleEquipmentPage
+  SingleEquipmentPage --> EquipmentDetailsBoxComponent
+  SingleEquipmentPage --> EquipmentsCategoriesComponent
+  SingleEquipmentPage --> EquipmentStatsComponent
+
+  API5e -->|JSON| ClassApi
+  ClassApi -->|Class| ClassPage
+  ClassPage --> ItemsPageListComponent
+  ClassApi -->|ClassDetails| SingleClassPage
+  SingleClassPage --> ClassDetailsBoxComponent
+  SingleClassPage --> ClassCategoriesComponent
+  SingleClassPage --> ClassStatsComponent
+
+  API5e -->|JSON| SpellApi
+  SpellApi -->|Spell| SpellPage
+  SpellPage --> ItemsPageListComponent
+  SpellApi -->|SpellDetails| SingleSpellPage
+  SingleSpellPage --> SpellDescriptionComponent
+  SingleSpellPage --> SpellSlotsComponent
+  SingleSpellPage --> SpellStatsComponent
+
+  Postgres[(DnD-Encyclopedia-Backend)] -->|JSON| authApi
+  authApi --> useAuth
+  useAuth --> LoginForm[LoginForm]
+  useAuth --> RegisterForm[RegisterForm]
+  useAuth --> RootLayout[RootLayout]
+  useAuth --> GuestRoute[GuestRoute]
+  useAuth --> ProtectedRoute
+  useAuth -->|auth request| authApi
+```
+
 ## Diagram from mermaid for to show our components
 
 ```mermaid
@@ -129,3 +175,15 @@ flowchart TD
   SingleSpellsPage --> SpellSlotsComponent
   SingleSpellsPage --> SpellStatsComponent
 ```
+
+(прейдеться українською оскільки обгрунтовувати щось англійською буде складно як мені так і тому хто читатиме)
+
+## Обґрунтування обраних патернів проєктування в React
+
+1:Структура файлів - Було обрано функцією та типом файлу, для легшої роботи із компонентами, оскільки стандартний за типом файлу, зробив би роботу із однією сторінкою довшою,коли в поточній структурі якщо я хочу знайти щось для нашої сторінки, тож було вирішено що все що стосується певної теми як от авторизація, заклинання буде йти в одну папку, але для того щоб в цій папці не було хаосу, я вирішив що також варто також сортувати його за типом
+
+2:Розділення на компоненти - Було обрано рішення для сторінок Single[item] що певні частини в return будуть написані в окремих компонентах оскільки сторінка виглядала занадто великою та складною розбиття її на менші компоненти дозволило нам спростити її, та полегшити подальші зміни 
+
+3:Один компонент для всіх листів (ItemsPageListComponent) - У нас було 4 ідентичні сторінки що приймали ідентичні дані лише із різними назвами, тож щоб зафіксувати єдиний стиль та функціонал та дизайн для них всіх був створений цей компонент 
+
+4:Hook useAuth - був створений оскільки в нашій задачі нам варто було використовувати деякі значення повторно як от перевірка чи автентифіковані користувачі, або вихід та вхід, у зручному виді де ми можемо швидко знайти всі потрібні функції
