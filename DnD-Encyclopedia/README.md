@@ -10,7 +10,7 @@ then use `npm run dev`
 and in other page of terminal use `cd DnD-Encyclopedia-Backend`
 then use `nodemon index.js`
 
-and in the end go to the link `http://localhost:5173/` or link to vercel `https://dnd-encyclopedia.vercel.app/equipment`
+and in the end go to the link `http://localhost:5173/` or link to vercel `https://dnd-encyclopedia.vercel.app/`
 
 Project use Api from `https://www.dnd5eapi.co/`
 
@@ -115,3 +115,7 @@ flowchart TD
 3:Один компонент для всіх листів (ItemsPageListComponent) - У нас було 4 ідентичні сторінки що приймали ідентичні дані лише із різними назвами, тож щоб зафіксувати єдиний стиль та функціонал та дизайн для них всіх був створений цей компонент
 
 4:Hook useAuth - був створений оскільки в нашій задачі нам варто було використовувати деякі значення повторно як от перевірка чи автентифіковані користувачі, або вихід та вхід, у зручному виді де ми можемо швидко знайти всі потрібні функції
+
+## Використання ШІ
+
+Для проекту було використано ШІ Google Gemini(auto) для пошуку інформації як от про те як виконувати схожі задачі(наприклад як використовувати react hook form та zod але ШІ не бачить мій проект і я не сліпо копіюю код а пишу сам) та уточнення що до структури, та того чи правильно я розумію завдання
