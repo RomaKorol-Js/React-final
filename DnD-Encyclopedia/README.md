@@ -21,7 +21,7 @@ flowchart
   API5e[(dnd5eapi.co)] -->|JSON| MonsterApi
   MonsterApi -->|Monster| MonsterPage
   MonsterPage --> ItemsPageListComponent
-  MonsterApi -->|MonsterDetail| DetailPage
+  MonsterPage -->|name| DetailPage
   DetailPage --> StatsComponent
   DetailPage --> SpecialStatsComponent
   DetailPage --> ActionsComponent
@@ -29,7 +29,7 @@ flowchart
   API5e -->|JSON| EquipmentApi
   EquipmentApi -->|Equipment| EquipmentPage
   EquipmentPage --> ItemsPageListComponent
-  EquipmentApi -->|EquipmentDetails| SingleEquipmentPage
+  EquipmentPage -->|name| SingleEquipmentPage
   SingleEquipmentPage --> EquipmentDetailsBoxComponent
   SingleEquipmentPage --> EquipmentsCategoriesComponent
   SingleEquipmentPage --> EquipmentStatsComponent
@@ -37,7 +37,7 @@ flowchart
   API5e -->|JSON| ClassApi
   ClassApi -->|Class| ClassPage
   ClassPage --> ItemsPageListComponent
-  ClassApi -->|ClassDetails| SingleClassPage
+  ClassPage -->|name| SingleClassPage
   SingleClassPage --> ClassDetailsBoxComponent
   SingleClassPage --> ClassCategoriesComponent
   SingleClassPage --> ClassStatsComponent
@@ -45,7 +45,7 @@ flowchart
   API5e -->|JSON| SpellApi
   SpellApi -->|Spell| SpellPage
   SpellPage --> ItemsPageListComponent
-  SpellApi -->|SpellDetails| SingleSpellPage
+  SpellPage -->|name| SingleSpellPage
   SingleSpellPage --> SpellDescriptionComponent
   SingleSpellPage --> SpellSlotsComponent
   SingleSpellPage --> SpellStatsComponent
@@ -58,6 +58,13 @@ flowchart
   useAuth --> GuestRoute[GuestRoute]
   useAuth --> ProtectedRoute
   useAuth -->|auth request| authApi
+  useAuth -->|dispatch| store[store]
+  store --> useAuth
+  store -->|setToken| userMiddleware
+  userMiddleware --> |getUserToken| authApi
+  userMiddleware -->|setUserData , setUserError , clearUserData| store
+  userAction --> userSlicer
+  userSlicer --> store
 ```
 
 ## Diagram from mermaid for to show our components
