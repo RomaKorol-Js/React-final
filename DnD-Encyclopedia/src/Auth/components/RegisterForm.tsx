@@ -35,14 +35,34 @@ export function RegisterForm({ onRegistered }: RegisterFormProps) {
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="field">
           <label htmlFor="register-name">Name</label>
-          <input id="register-name" type="text" {...register('name')} />
-          {errors.name && <p className="error">{errors.name.message}</p>}
+          <input
+            id="register-name"
+            type="text"
+            {...register('name')}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'nameError' : undefined}
+          />
+          {errors.name && (
+            <p id="nameError" className="error" role="alert">
+              {errors.name.message}
+            </p>
+          )}
         </div>
 
         <div className="field">
           <label htmlFor="register-email">Email</label>
-          <input id="register-email" type="email" {...register('email')} />
-          {errors.email && <p className="error">{errors.email.message}</p>}
+          <input
+            id="register-email"
+            type="email"
+            {...register('email')}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'emailError' : undefined}
+          />
+          {errors.email && (
+            <p id="emailError" className="error" role="alert">
+              {errors.email.message}
+            </p>
+          )}
         </div>
 
         <div className="field">
@@ -51,9 +71,13 @@ export function RegisterForm({ onRegistered }: RegisterFormProps) {
             id="register-password"
             type="password"
             {...register('password')}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? 'passwordError' : undefined}
           />
           {errors.password && (
-            <p className="error">{errors.password.message}</p>
+            <p id="passwordError" className="error" role="alert">
+              {errors.password.message}
+            </p>
           )}
         </div>
 

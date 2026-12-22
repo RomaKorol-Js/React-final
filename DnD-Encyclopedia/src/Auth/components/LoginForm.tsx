@@ -30,8 +30,18 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="field">
           <label htmlFor="login-email">Email</label>
-          <input id="login-email" type="email" {...register('email')} />
-          {errors.email && <p className="error">{errors.email.message}</p>}
+          <input
+            id="login-email"
+            type="email"
+            {...register('email')}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'emailError' : undefined}
+          />
+          {errors.email && (
+            <p id="emailError" className="error" role="alert">
+              {errors.email.message}
+            </p>
+          )}
         </div>
 
         <div className="field">
@@ -40,9 +50,13 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             id="login-password"
             type="password"
             {...register('password')}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={errors.password ? 'passwordError' : undefined}
           />
           {errors.password && (
-            <p className="error">{errors.password.message}</p>
+            <p id="passwordError" className="error" role="alert">
+              {errors.password.message}
+            </p>
           )}
         </div>
 
