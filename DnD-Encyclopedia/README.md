@@ -1,6 +1,8 @@
 ## Project info. That final project for course of React
 
-That project will containe easy way to search info for DnD, no matter what it is spell, monster, class, equipment
+Заявлений рівень проекту:B / A
+
+Підсумок виконаних робіт: В цьому проекті було реалізовано авторизацію користувача із перевіркою цих даних через cookie, також було отримано та показано вивід великого масиву даних із сторонього апі із можливістю перегляду окремого продмета та відхилення запитів
 
 To use project
 use `cd DnD-Encyclopedia`
