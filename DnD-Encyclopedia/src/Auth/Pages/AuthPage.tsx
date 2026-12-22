@@ -20,6 +20,7 @@ export default function AuthPage() {
 
   return (
     <div className="authWrapper">
+      <h1 className="formName">{mode === 'login' ? 'Login' : 'Register'}</h1>
       <div className="tabs" role="tablist">
         <button
           type="button"

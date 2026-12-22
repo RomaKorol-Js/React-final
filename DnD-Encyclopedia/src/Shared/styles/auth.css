@@ -57,6 +57,11 @@
   flex-direction: column;
   gap: 18px;
 }
+.formName {
+  /* display: flex; */
+  margin-bottom: 12px;
+  color: #0bb2ff;
+}
 
 .field {
   display: flex;
