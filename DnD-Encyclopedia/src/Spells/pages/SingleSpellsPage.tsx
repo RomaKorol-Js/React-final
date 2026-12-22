@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import '../../Shared/styles/main.css'
 import { getSpellDetail, type SpellDetail } from '../api/SpellApi'
-import SpellStatsComponent from '../components/SpellStatsComponent'
-import SpellSlotsComponent from '../components/SpellSlotsComponent'
-import SpellDescriptionComponent from '../components/SpellDescriptionComponent'
+import { SingleItemStateView } from '../../Shared/components/SingleItemStateView'
+import SingleSpellView from '../components/SingleSpellView'
 
 export default function SingleSpellsPage() {
   const { index } = useParams()
@@ -54,57 +53,17 @@ export default function SingleSpellsPage() {
     }
   }, [index, retryCounter])
 
-  if (isLoading) {
-    return (
-      <section aria-busy="true">
-        <p className="loading-handler">Loading...</p>
-        <button className="Basic-button" onClick={handleAbort}>
-          Stop loading
-        </button>
-      </section>
-    )
-  }
-  if (isAborted) {
-    return (
-      <section aria-busy="true">
-        <p className="loading-handler">Loading was cancelled</p>
-        <button className="Basic-button" onClick={handleRetry}>
-          Retry
-        </button>
-      </section>
-    )
-  }
-  if (error) {
-    return (
-      <section className="detail-page" role="alert">
-        <p className="list-status">{error}</p>
-      </section>
-    )
-  }
-
-  if (!item) {
-    return (
-      <section className="detail-page">
-        <p className="list-status">Spell not found</p>
-      </section>
-    )
-  }
-
   return (
-    <section className="detail-page">
-      <div className="detail-card">
-        <h1 className="Hightlight">{item.name}</h1>
-        <p className="detail-sub">
-          Level {item.level} {item.school.name}
-        </p>
-
-        <div className="detail-grid">
-          <SpellStatsComponent item={item} />
-          <SpellSlotsComponent item={item} />
-        </div>
-
-        <SpellDescriptionComponent item={item} />
-      </div>
-    </section>
+    <SingleItemStateView
+      isLoading={isLoading}
+      isAborted={isAborted}
+      error={error}
+      hasItem={Boolean(item)}
+      emptyText="Spell not found"
+      onAbort={handleAbort}
+      onRetry={handleRetry}
+    >
+      {item && <SingleSpellView item={item} />}
+    </SingleItemStateView>
   )
 }

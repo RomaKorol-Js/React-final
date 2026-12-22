@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import '../../Shared/styles/main.css'
 import { getEquipmentDetail, type EquipmentDetail } from '../api/EquipmentApi'
-import EquipmentStatsComponent from '../components/EquipmentStatsComponent'
-import EquipmentCategoriesComponent from '../components/EquipmentsCategoriesComponent'
-import EquipmentDetailsBoxComponent from '../components/EquipmentDetailsBoxComponent'
+import { SingleItemStateView } from '../../Shared/components/SingleItemStateView'
+import SingleEquipmentView from '../components/SingleEquipmentView'
 
 export default function SingleEquipmentPage() {
   const { index } = useParams()
@@ -54,55 +53,17 @@ export default function SingleEquipmentPage() {
     }
   }, [index, retryCounter])
 
-  if (isLoading) {
-    return (
-      <section aria-busy="true">
-        <p className="loading-handler">Loading...</p>
-        <button className="Basic-button" onClick={handleAbort}>
-          Stop loading
-        </button>
-      </section>
-    )
-  }
-  if (isAborted) {
-    return (
-      <section aria-busy="true">
-        <p className="loading-handler">Loading was cancelled</p>
-        <button className="Basic-button" onClick={handleRetry}>
-          Retry
-        </button>
-      </section>
-    )
-  }
-  if (error) {
-    return (
-      <section className="detail-page" role="alert">
-        <p className="list-status">{error}</p>
-      </section>
-    )
-  }
-
-  if (!item) {
-    return (
-      <section className="detail-page">
-        <p className="list-status">Equipment not found</p>
-      </section>
-    )
-  }
-
   return (
-    <section className="detail-page">
-      <div className="detail-card">
-        <h1 className="Hightlight">{item.name}</h1>
-        <p className="detail-sub">{item.equipment_category.name}</p>
-
-        <div className="detail-grid">
-          <EquipmentStatsComponent item={item} />
-          <EquipmentCategoriesComponent item={item} />
-        </div>
-
-        <EquipmentDetailsBoxComponent item={item} />
-      </div>
-    </section>
+    <SingleItemStateView
+      isLoading={isLoading}
+      isAborted={isAborted}
+      error={error}
+      hasItem={Boolean(item)}
+      emptyText="Equipment not found"
+      onAbort={handleAbort}
+      onRetry={handleRetry}
+    >
+      {item && <SingleEquipmentView item={item} />}
+    </SingleItemStateView>
   )
 }
