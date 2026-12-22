@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import '../../Shared/styles/main.css'
 import { getClassDetail, type ClassDetail } from '../api/ClassesApi'
@@ -12,24 +12,45 @@ export default function SingleClassesPage() {
 
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const controllerRef = useRef<AbortController | null>(null)
+
+  const handleAbort = () => {
+    controllerRef.current?.abort()
+    setIsLoading(false)
+  }
   useEffect(() => {
+    const controller = new AbortController()
+    controllerRef.current = controller
+
     if (!index) return
 
     getClassDetail(index)
       .then((data) => {
+        if (controller.signal.aborted) return
         setItem(data)
         setIsLoading(false)
       })
       .catch((err: unknown) => {
+        if (controller.signal.aborted) return
         setIsLoading(false)
         setError(err instanceof Error ? err.message : 'Failed to load Class')
       })
+    return () => {
+      controller.abort()
+      if (controllerRef.current === controller) {
+        controllerRef.current = null
+      }
+    }
   }, [index])
 
   if (isLoading) {
     return (
-      <section className="detail-page" aria-busy="true">
+      <section aria-busy="true">
         <p className="loading-handler">Loading...</p>
+        <button className="Basic-button" onClick={handleAbort}>
+          Stop loading
+        </button>
       </section>
     )
   }
