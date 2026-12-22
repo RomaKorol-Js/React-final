@@ -1,8 +1,8 @@
-import type { MonsterDetail } from "../api/MonsterApi";
+import type { MonsterDetail } from '../api/MonsterApi'
 
 type MonsterDetailProps = {
-  item: MonsterDetail;
-};
+  item: MonsterDetail
+}
 
 function ActionsComponent({ item }: MonsterDetailProps) {
   return (
@@ -14,14 +14,14 @@ function ActionsComponent({ item }: MonsterDetailProps) {
         <ul className="detail-list">
           {item.actions.map((action, i) => (
             <li key={i}>
-              <span className="Hightlight">{action.name ?? "Action"}:</span>
-              <span>{action.desc ?? ""}</span>
+              <span className="Hightlight">{action.name ?? 'Action'}:</span>
+              <span>{action.desc ?? ''}</span>
             </li>
           ))}
         </ul>
       )}
     </div>
-  );
+  )
 }
 
-export default ActionsComponent;
+export default ActionsComponent

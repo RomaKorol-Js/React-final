@@ -1,8 +1,8 @@
-import type { EquipmentDetail } from "../api/EquipmentApi";
+import type { EquipmentDetail } from '../api/EquipmentApi'
 
 type EquipmentStatsProps = {
-  item: EquipmentDetail;
-};
+  item: EquipmentDetail
+}
 
 export default function EquipmentStatsComponent({ item }: EquipmentStatsProps) {
   return (
@@ -17,7 +17,7 @@ export default function EquipmentStatsComponent({ item }: EquipmentStatsProps) {
         </span>
         <span className="stats-row-item">
           <div className="Hightlight">Weight:</div>
-          <div>{item.weight !== undefined ? `${item.weight} lb` : "none"}</div>
+          <div>{item.weight !== undefined ? `${item.weight} lb` : 'none'}</div>
         </span>
       </div>
 
@@ -26,11 +26,11 @@ export default function EquipmentStatsComponent({ item }: EquipmentStatsProps) {
           <span className="Hightlight">Armor class: </span>
           {[
             item.armor_class.base,
-            item.armor_class.dex_bonus && "DEX",
+            item.armor_class.dex_bonus && 'DEX',
             item.armor_class.max_bonus && `max ${item.armor_class.max_bonus}`,
           ]
             .filter(Boolean)
-            .join(" and ")}
+            .join(' and ')}
         </p>
       )}
       {item.damage && (
@@ -49,9 +49,9 @@ export default function EquipmentStatsComponent({ item }: EquipmentStatsProps) {
       {(item.range?.normal || item.range?.long) && (
         <p>
           <span className="Hightlight">Range: </span>
-          {[item.range.normal, item.range.long].filter(Boolean).join(" / ")} ft
+          {[item.range.normal, item.range.long].filter(Boolean).join(' / ')} ft
         </p>
       )}
     </div>
-  );
+  )
 }

@@ -1,54 +1,54 @@
-import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
-import "../styles/main.css";
+import { useEffect, useRef, useState } from 'react'
+import { NavLink } from 'react-router-dom'
+import '../styles/main.css'
 
 interface ListItem {
-  index: string;
-  name: string;
+  index: string
+  name: string
 }
 
 interface ItemsPageListComponentProps<T extends ListItem> {
-  basePath: string;
-  fetcher: (signal?: AbortSignal) => Promise<T[]>;
+  basePath: string
+  fetcher: (signal?: AbortSignal) => Promise<T[]>
 }
 
 export default function ItemsPageListComponent<T extends ListItem>({
   basePath,
   fetcher,
 }: ItemsPageListComponentProps<T>) {
-  const [items, setItems] = useState<T[]>([]);
+  const [items, setItems] = useState<T[]>([])
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  const controllerRef = useRef<AbortController | null>(null);
+  const controllerRef = useRef<AbortController | null>(null)
 
   const handleAbort = () => {
-    controllerRef.current?.abort();
-    setIsLoading(false);
-  };
+    controllerRef.current?.abort()
+    setIsLoading(false)
+  }
   useEffect(() => {
-    const controller = new AbortController();
-    controllerRef.current = controller;
+    const controller = new AbortController()
+    controllerRef.current = controller
 
     fetcher(controller.signal)
       .then((data) => {
-        setItems(data);
-        setIsLoading(false);
+        setItems(data)
+        setIsLoading(false)
       })
       .catch((err: unknown) => {
-        if (controller.signal.aborted) return;
-        setIsLoading(false);
-        setError(err instanceof Error ? err.message : "Failed to load items");
-      });
+        if (controller.signal.aborted) return
+        setIsLoading(false)
+        setError(err instanceof Error ? err.message : 'Failed to load items')
+      })
 
     return () => {
-      controller.abort();
+      controller.abort()
       if (controllerRef.current === controller) {
-        controllerRef.current = null;
+        controllerRef.current = null
       }
-    };
-  }, [fetcher]);
+    }
+  }, [fetcher])
 
   if (isLoading) {
     return (
@@ -58,14 +58,14 @@ export default function ItemsPageListComponent<T extends ListItem>({
           Stop loading
         </button>
       </section>
-    );
+    )
   }
   if (error) {
     return (
       <section className="list-page" role="alert">
         <p className="list-status">{error}</p>
       </section>
-    );
+    )
   }
 
   if (items.length === 0) {
@@ -73,7 +73,7 @@ export default function ItemsPageListComponent<T extends ListItem>({
       <section className="list-page">
         <p className="list-status">this array have no items</p>
       </section>
-    );
+    )
   }
   return (
     <section className="list-page">
@@ -91,5 +91,5 @@ export default function ItemsPageListComponent<T extends ListItem>({
         ))}
       </ul>
     </section>
-  );
+  )
 }

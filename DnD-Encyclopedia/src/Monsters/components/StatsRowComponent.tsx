@@ -1,8 +1,8 @@
-import type { MonsterDetail } from "../api/MonsterApi";
+import type { MonsterDetail } from '../api/MonsterApi'
 
 type MonsterDetailProps = {
-  item: MonsterDetail;
-};
+  item: MonsterDetail
+}
 
 export default function StatsRowComponent({ item }: MonsterDetailProps) {
   return (
@@ -34,5 +34,5 @@ export default function StatsRowComponent({ item }: MonsterDetailProps) {
         </span>
       </div>
     </div>
-  );
+  )
 }

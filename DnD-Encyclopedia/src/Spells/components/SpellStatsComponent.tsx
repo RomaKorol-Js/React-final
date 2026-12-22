@@ -1,8 +1,8 @@
-import type { SpellDetail } from "../api/SpellApi";
+import type { SpellDetail } from '../api/SpellApi'
 
 type SpellCastingProps = {
-  item: SpellDetail;
-};
+  item: SpellDetail
+}
 
 function SpellStatsComponent({ item }: SpellCastingProps) {
   return (
@@ -22,7 +22,7 @@ function SpellStatsComponent({ item }: SpellCastingProps) {
       </p>
       <p>
         <span className="Hightlight">Components:</span>
-        {item.components.join(", ") || "none"}
+        {item.components.join(', ') || 'none'}
       </p>
       {item.material && (
         <p>
@@ -32,11 +32,11 @@ function SpellStatsComponent({ item }: SpellCastingProps) {
       )}
       <p>
         <span className="Hightlight">Concentration:</span>
-        {item.concentration ? "Yes" : "No"}
+        {item.concentration ? 'Yes' : 'No'}
       </p>
       <p>
         <span className="Hightlight">Ritual:</span>
-        {item.ritual ? "Yes" : "No"}
+        {item.ritual ? 'Yes' : 'No'}
       </p>
       {item.area_of_effect && (
         <p>
@@ -57,7 +57,7 @@ function SpellStatsComponent({ item }: SpellCastingProps) {
         </p>
       )}
     </div>
-  );
+  )
 }
 
-export default SpellStatsComponent;
+export default SpellStatsComponent

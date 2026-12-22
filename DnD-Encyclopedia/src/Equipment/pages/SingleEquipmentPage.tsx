@@ -1,39 +1,39 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import "../../Shared/styles/main.css";
-import { getEquipmentDetail, type EquipmentDetail } from "../api/EquipmentApi";
-import EquipmentStatsComponent from "../components/EquipmentStatsComponent";
-import EquipmentCategoriesComponent from "../components/EquipmentsCategoriesComponent";
-import EquipmentDetailsBoxComponent from "../components/EquipmentDetailsBoxComponent";
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import '../../Shared/styles/main.css'
+import { getEquipmentDetail, type EquipmentDetail } from '../api/EquipmentApi'
+import EquipmentStatsComponent from '../components/EquipmentStatsComponent'
+import EquipmentCategoriesComponent from '../components/EquipmentsCategoriesComponent'
+import EquipmentDetailsBoxComponent from '../components/EquipmentDetailsBoxComponent'
 
 export default function SingleEquipmentPage() {
-  const { index } = useParams();
-  const [item, setItem] = useState<EquipmentDetail | null>(null);
-  
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { index } = useParams()
+  const [item, setItem] = useState<EquipmentDetail | null>(null)
+
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    if (!index) return;
+    if (!index) return
 
     getEquipmentDetail(index)
       .then((data) => {
-        setItem(data);
-        setIsLoading(false);
+        setItem(data)
+        setIsLoading(false)
       })
       .catch((err: unknown) => {
-        setIsLoading(false);
+        setIsLoading(false)
         setError(
-          err instanceof Error ? err.message : "Failed to load Equipment",
-        );
-      });
-  }, [index]);
+          err instanceof Error ? err.message : 'Failed to load Equipment',
+        )
+      })
+  }, [index])
 
   if (isLoading) {
     return (
       <section className="detail-page" aria-busy="true">
         <p className="loading-handler">Loading...</p>
       </section>
-    );
+    )
   }
 
   if (error) {
@@ -41,7 +41,7 @@ export default function SingleEquipmentPage() {
       <section className="detail-page" role="alert">
         <p className="list-status">{error}</p>
       </section>
-    );
+    )
   }
 
   if (!item) {
@@ -49,7 +49,7 @@ export default function SingleEquipmentPage() {
       <section className="detail-page">
         <p className="list-status">Equipment not found</p>
       </section>
-    );
+    )
   }
 
   return (
@@ -66,5 +66,5 @@ export default function SingleEquipmentPage() {
         <EquipmentDetailsBoxComponent item={item} />
       </div>
     </section>
-  );
+  )
 }

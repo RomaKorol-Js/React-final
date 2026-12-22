@@ -1,8 +1,8 @@
-import type { ClassDetail } from "../api/ClassesApi";
+import type { ClassDetail } from '../api/ClassesApi'
 
 type ClassCoreProps = {
-  item: ClassDetail;
-};
+  item: ClassDetail
+}
 
 export default function ClassSpellComponent({ item }: ClassCoreProps) {
   return (
@@ -18,11 +18,11 @@ export default function ClassSpellComponent({ item }: ClassCoreProps) {
           {item.spellcasting.info.map((entry, i) => (
             <p key={i}>
               <span className="Hightlight">{entry.name}:</span>
-              {entry.desc.join(" ")}
+              {entry.desc.join(' ')}
             </p>
           ))}
         </div>
       )}
     </div>
-  );
+  )
 }

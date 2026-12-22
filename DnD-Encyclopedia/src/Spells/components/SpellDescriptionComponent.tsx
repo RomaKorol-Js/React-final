@@ -1,8 +1,8 @@
-import type { SpellDetail } from "../api/SpellApi";
+import type { SpellDetail } from '../api/SpellApi'
 
 type SpellDescriptionProps = {
-  item: SpellDetail;
-};
+  item: SpellDetail
+}
 
 export default function SpellDescriptionComponent({
   item,
@@ -34,5 +34,5 @@ export default function SpellDescriptionComponent({
         </>
       )}
     </div>
-  );
+  )
 }

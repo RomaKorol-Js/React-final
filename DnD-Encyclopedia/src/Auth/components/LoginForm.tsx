@@ -1,36 +1,36 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useAuth } from "../hooks/useAuth";
-import { loginSchema, type LoginFormFields } from "../schemas/LoginSchemas";
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useAuth } from '../hooks/useAuth'
+import { loginSchema, type LoginFormFields } from '../schemas/LoginSchemas'
 interface LoginFormProps {
-  onSuccess?: () => void;
+  onSuccess?: () => void
 }
 
 export function LoginForm({ onSuccess }: LoginFormProps) {
-  const { login, error, isLoading } = useAuth();
+  const { login, error, isLoading } = useAuth()
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm<LoginFormFields>({
     resolver: zodResolver(loginSchema),
-  });
+  })
 
   const onSubmit = async (data: LoginFormFields) => {
     try {
-      await login(data);
-      onSuccess?.();
+      await login(data)
+      onSuccess?.()
     } catch {
       //
     }
-  };
+  }
 
   return (
     <section>
       <form className="form" onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="field">
           <label htmlFor="login-email">Email</label>
-          <input id="login-email" type="email" {...register("email")} />
+          <input id="login-email" type="email" {...register('email')} />
           {errors.email && <p className="error">{errors.email.message}</p>}
         </div>
 
@@ -39,7 +39,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
           <input
             id="login-password"
             type="password"
-            {...register("password")}
+            {...register('password')}
           />
           {errors.password && (
             <p className="error">{errors.password.message}</p>
@@ -53,9 +53,9 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         )}
 
         <button className="submitBtn" type="submit" disabled={isLoading}>
-          {isLoading ? "Entering..." : "Login"}
+          {isLoading ? 'Entering...' : 'Login'}
         </button>
       </form>
     </section>
-  );
+  )
 }

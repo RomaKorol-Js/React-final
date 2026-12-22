@@ -1,37 +1,37 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import "../../Shared/styles/main.css";
-import { getClassDetail, type ClassDetail } from "../api/ClassesApi";
-import ClassCoreComponent from "../components/ClassDetailComponent";
-import ClassProficienciesComponent from "../components/ClassProficienciesComponent";
-import ClassSpellComponent from "../components/ClassSpellComponent";
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import '../../Shared/styles/main.css'
+import { getClassDetail, type ClassDetail } from '../api/ClassesApi'
+import ClassCoreComponent from '../components/ClassDetailComponent'
+import ClassProficienciesComponent from '../components/ClassProficienciesComponent'
+import ClassSpellComponent from '../components/ClassSpellComponent'
 
 export default function SingleClassesPage() {
-  const { index } = useParams();
-  const [item, setItem] = useState<ClassDetail | null>(null);
+  const { index } = useParams()
+  const [item, setItem] = useState<ClassDetail | null>(null)
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    if (!index) return;
+    if (!index) return
 
     getClassDetail(index)
       .then((data) => {
-        setItem(data);
-        setIsLoading(false);
+        setItem(data)
+        setIsLoading(false)
       })
       .catch((err: unknown) => {
-        setIsLoading(false);
-        setError(err instanceof Error ? err.message : "Failed to load Class");
-      });
-  }, [index]);
+        setIsLoading(false)
+        setError(err instanceof Error ? err.message : 'Failed to load Class')
+      })
+  }, [index])
 
   if (isLoading) {
     return (
       <section className="detail-page" aria-busy="true">
         <p className="loading-handler">Loading...</p>
       </section>
-    );
+    )
   }
 
   if (error) {
@@ -39,7 +39,7 @@ export default function SingleClassesPage() {
       <section className="detail-page" role="alert">
         <p className="list-status">{error}</p>
       </section>
-    );
+    )
   }
 
   if (!item) {
@@ -47,7 +47,7 @@ export default function SingleClassesPage() {
       <section className="detail-page">
         <p className="list-status">Class not found</p>
       </section>
-    );
+    )
   }
 
   return (
@@ -62,5 +62,5 @@ export default function SingleClassesPage() {
         <ClassSpellComponent item={item} />
       </div>
     </section>
-  );
+  )
 }

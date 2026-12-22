@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit'
 import {
   clearUserDataAction,
   setIsLoadingAction,
@@ -6,17 +6,17 @@ import {
   setUserDataAction,
   setUserErrorAction,
   type UserState,
-} from "./userAction";
+} from './userAction'
 
 const initialState: UserState = {
   data: null,
   token: null,
   isLoading: true,
   error: null,
-};
+}
 
 export const userSlicer = createSlice({
-  name: "user",
+  name: 'user',
   initialState,
   reducers: {
     setUserData: setUserDataAction,
@@ -25,7 +25,7 @@ export const userSlicer = createSlice({
     setIsLoading: setIsLoadingAction,
     setUserError: setUserErrorAction,
   },
-});
+})
 
 export const {
   setUserData,
@@ -33,6 +33,6 @@ export const {
   clearUserData,
   setIsLoading,
   setUserError,
-} = userSlicer.actions;
+} = userSlicer.actions
 
-export default userSlicer.reducer;
+export default userSlicer.reducer

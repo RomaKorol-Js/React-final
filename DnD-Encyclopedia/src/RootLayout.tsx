@@ -1,13 +1,13 @@
-import { useEffect } from "react";
-import { NavLink, Outlet } from "react-router";
-import { useAuth } from "./Auth/hooks/useAuth";
+import { useEffect } from 'react'
+import { NavLink, Outlet } from 'react-router'
+import { useAuth } from './Auth/hooks/useAuth'
 
 export default function RootLayout() {
-  const { fetchUserData, isAuthenticated, logout } = useAuth();
+  const { fetchUserData, isAuthenticated, logout } = useAuth()
 
   useEffect(() => {
-    void fetchUserData();
-  }, []);
+    void fetchUserData()
+  }, [])
 
   return (
     <div className="site">
@@ -60,5 +60,5 @@ export default function RootLayout() {
         <Outlet />
       </main>
     </div>
-  );
+  )
 }

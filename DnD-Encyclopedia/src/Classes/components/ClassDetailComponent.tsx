@@ -1,8 +1,8 @@
-import type { ClassDetail } from "../api/ClassesApi";
+import type { ClassDetail } from '../api/ClassesApi'
 
 type ClassCoreProps = {
-  item: ClassDetail;
-};
+  item: ClassDetail
+}
 
 export default function ClassCoreComponent({ item }: ClassCoreProps) {
   return (
@@ -14,11 +14,11 @@ export default function ClassCoreComponent({ item }: ClassCoreProps) {
       </div>
       <p>
         <span className="Hightlight">Saving throws:</span>
-        {item.saving_throws.map((s) => s.name).join(", ") || "none"}
+        {item.saving_throws.map((s) => s.name).join(', ') || 'none'}
       </p>
       <p>
         <span className="Hightlight">Subclasses:</span>
-        {item.subclasses.map((s) => s.name).join(", ") || "none"}
+        {item.subclasses.map((s) => s.name).join(', ') || 'none'}
       </p>
       {item.multi_classing?.prerequisites &&
         item.multi_classing.prerequisites.length > 0 && (
@@ -26,15 +26,15 @@ export default function ClassCoreComponent({ item }: ClassCoreProps) {
             <span className="Hightlight">Multiclassing:</span>
             {item.multi_classing.prerequisites
               .map((p) => `${p.ability_score.name} ${p.minimum_score}`)
-              .join(", ")}
+              .join(', ')}
           </p>
         )}
       {(item.multi_classing?.proficiencies?.length ?? 0) > 0 && (
         <p>
           <span className="Hightlight">Multiclass proficiencies:</span>
-          {item.multi_classing?.proficiencies?.map((p) => p.name).join(", ")}
+          {item.multi_classing?.proficiencies?.map((p) => p.name).join(', ')}
         </p>
       )}
     </div>
-  );
+  )
 }

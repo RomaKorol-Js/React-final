@@ -1,8 +1,8 @@
-import type { EquipmentDetail } from "../api/EquipmentApi";
+import type { EquipmentDetail } from '../api/EquipmentApi'
 
 type EquipmentDetailsBoxProps = {
-  item: EquipmentDetail;
-};
+  item: EquipmentDetail
+}
 
 export default function EquipmentDetailsBoxComponent({
   item,
@@ -48,5 +48,5 @@ export default function EquipmentDetailsBoxComponent({
         </>
       )}
     </div>
-  );
+  )
 }

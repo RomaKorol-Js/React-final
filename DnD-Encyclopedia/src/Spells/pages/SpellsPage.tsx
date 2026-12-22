@@ -1,8 +1,8 @@
-import ItemsPageListComponent from "../../Shared/components/ItemsPageListComponent";
-import { getSpell, type Spell } from "../api/SpellApi";
+import ItemsPageListComponent from '../../Shared/components/ItemsPageListComponent'
+import { getSpell, type Spell } from '../api/SpellApi'
 
 function SpellsPage() {
-  return <ItemsPageListComponent<Spell> basePath="/spell" fetcher={getSpell} />;
+  return <ItemsPageListComponent<Spell> basePath="/spell" fetcher={getSpell} />
 }
 
-export default SpellsPage;
+export default SpellsPage

@@ -1,15 +1,15 @@
-import type { MonsterDetail } from "../api/MonsterApi";
-import StatsRowComponent from "./StatsRowComponent";
+import type { MonsterDetail } from '../api/MonsterApi'
+import StatsRowComponent from './StatsRowComponent'
 
 type MonsterDetailProps = {
-  item: MonsterDetail;
-};
+  item: MonsterDetail
+}
 
 function StatsComponent({ item }: MonsterDetailProps) {
   return (
     <div className="detail-box">
       <h2>Stats</h2>
-      <p>AC: {String(item.armor_class[0]?.value ?? "none")}</p>
+      <p>AC: {String(item.armor_class[0]?.value ?? 'none')}</p>
       <p>
         HP: {item.hit_points}/ {item.hit_points_roll}
       </p>
@@ -26,11 +26,11 @@ function StatsComponent({ item }: MonsterDetailProps) {
           item.speed.climb && `climb ${item.speed.climb}`,
         ]
           .filter(Boolean)
-          .join(", ") || "none"}
+          .join(', ') || 'none'}
       </p>
       <StatsRowComponent item={item} />
     </div>
-  );
+  )
 }
 
-export default StatsComponent;
+export default StatsComponent

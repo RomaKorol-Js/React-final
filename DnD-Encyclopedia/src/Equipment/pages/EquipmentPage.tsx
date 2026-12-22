@@ -1,5 +1,5 @@
-import ItemsPageListComponent from "../../Shared/components/ItemsPageListComponent";
-import { getEquipment, type Equipment } from "../api/EquipmentApi";
+import ItemsPageListComponent from '../../Shared/components/ItemsPageListComponent'
+import { getEquipment, type Equipment } from '../api/EquipmentApi'
 
 function EquipmentPage() {
   return (
@@ -7,7 +7,7 @@ function EquipmentPage() {
       basePath="/equipment"
       fetcher={getEquipment}
     />
-  );
+  )
 }
 
-export default EquipmentPage;
+export default EquipmentPage

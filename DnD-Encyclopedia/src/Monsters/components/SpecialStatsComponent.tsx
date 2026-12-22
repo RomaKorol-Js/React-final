@@ -1,8 +1,8 @@
-import type { MonsterDetail } from "../api/MonsterApi";
+import type { MonsterDetail } from '../api/MonsterApi'
 
 type MonsterDetailProps = {
-  item: MonsterDetail;
-};
+  item: MonsterDetail
+}
 
 function SpecialStatsComponent({ item }: MonsterDetailProps) {
   return (
@@ -19,17 +19,17 @@ function SpecialStatsComponent({ item }: MonsterDetailProps) {
             `passive perception ${item.senses.passive_perception}`,
         ]
           .filter(Boolean)
-          .join(" ") || "none"}
+          .join(' ') || 'none'}
       </p>
-      <p>Languages: {item.languages || "none"}</p>
-      <p>Vulnerabilities: {item.damage_vulnerabilities.join(", ") || "none"}</p>
-      <p>Resistances: {item.damage_resistances.join(", ") || "none"}</p>
-      <p>Immunities: {item.damage_immunities.join(", ") || "none"}</p>
+      <p>Languages: {item.languages || 'none'}</p>
+      <p>Vulnerabilities: {item.damage_vulnerabilities.join(', ') || 'none'}</p>
+      <p>Resistances: {item.damage_resistances.join(', ') || 'none'}</p>
+      <p>Immunities: {item.damage_immunities.join(', ') || 'none'}</p>
       <p>
         Condition immunities:
-        {item.condition_immunities.map((s) => s.name).join(", ") || "none"}
+        {item.condition_immunities.map((s) => s.name).join(', ') || 'none'}
       </p>
     </div>
-  );
+  )
 }
-export default SpecialStatsComponent;
+export default SpecialStatsComponent

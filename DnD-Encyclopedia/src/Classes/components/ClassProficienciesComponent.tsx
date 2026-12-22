@@ -1,8 +1,8 @@
-import type { ClassDetail } from "../api/ClassesApi";
+import type { ClassDetail } from '../api/ClassesApi'
 
 type ClassProficienciesProps = {
-  item: ClassDetail;
-};
+  item: ClassDetail
+}
 
 export default function ClassProficienciesComponent({
   item,
@@ -12,7 +12,7 @@ export default function ClassProficienciesComponent({
       <h2>Proficiencies &amp; Equipment</h2>
       <p>
         <span className="Hightlight">Proficiencies: </span>
-        {item.proficiencies.map((p) => p.name).join(", ") || "none"}
+        {item.proficiencies.map((p) => p.name).join(', ') || 'none'}
       </p>
       {item.starting_equipment.length > 0 && (
         <ul className="detail-list">
@@ -25,5 +25,5 @@ export default function ClassProficienciesComponent({
         </ul>
       )}
     </div>
-  );
+  )
 }

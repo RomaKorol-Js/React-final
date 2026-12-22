@@ -1,37 +1,37 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import "../../Shared/styles/main.css";
-import { getSpellDetail, type SpellDetail } from "../api/SpellApi";
-import SpellStatsComponent from "../components/SpellStatsComponent";
-import SpellSlotsComponent from "../components/SpellSlotsComponent";
-import SpellDescriptionComponent from "../components/SpellDescriptionComponent";
+import { useEffect, useState } from 'react'
+import { useParams } from 'react-router-dom'
+import '../../Shared/styles/main.css'
+import { getSpellDetail, type SpellDetail } from '../api/SpellApi'
+import SpellStatsComponent from '../components/SpellStatsComponent'
+import SpellSlotsComponent from '../components/SpellSlotsComponent'
+import SpellDescriptionComponent from '../components/SpellDescriptionComponent'
 
 export default function SingleSpellsPage() {
-  const { index } = useParams();
-  const [item, setItem] = useState<SpellDetail | null>(null);
+  const { index } = useParams()
+  const [item, setItem] = useState<SpellDetail | null>(null)
 
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   useEffect(() => {
-    if (!index) return;
+    if (!index) return
 
     getSpellDetail(index)
       .then((data) => {
-        setItem(data);
-        setIsLoading(false);
+        setItem(data)
+        setIsLoading(false)
       })
       .catch((err: unknown) => {
-        setIsLoading(false);
-        setError(err instanceof Error ? err.message : "Failed to load spell");
-      });
-  }, [index]);
+        setIsLoading(false)
+        setError(err instanceof Error ? err.message : 'Failed to load spell')
+      })
+  }, [index])
 
   if (isLoading) {
     return (
       <section className="detail-page" aria-busy="true">
         <p className="loading-handler">Loading...</p>
       </section>
-    );
+    )
   }
 
   if (error) {
@@ -39,7 +39,7 @@ export default function SingleSpellsPage() {
       <section className="detail-page" role="alert">
         <p className="list-status">{error}</p>
       </section>
-    );
+    )
   }
 
   if (!item) {
@@ -47,7 +47,7 @@ export default function SingleSpellsPage() {
       <section className="detail-page">
         <p className="list-status">Spell not found</p>
       </section>
-    );
+    )
   }
 
   return (
@@ -66,5 +66,5 @@ export default function SingleSpellsPage() {
         <SpellDescriptionComponent item={item} />
       </div>
     </section>
-  );
+  )
 }

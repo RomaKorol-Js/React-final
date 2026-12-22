@@ -1,8 +1,8 @@
-import type { EquipmentDetail } from "../api/EquipmentApi";
+import type { EquipmentDetail } from '../api/EquipmentApi'
 
 type EquipmentCategoriesProps = {
-  item: EquipmentDetail;
-};
+  item: EquipmentDetail
+}
 
 export default function EquipmentCategoriesComponent({
   item,
@@ -40,15 +40,15 @@ export default function EquipmentCategoriesComponent({
       )}
       <p>
         <span className="Hightlight">Equipment categories: </span>
-        {(item.equipment_categories ?? []).map((c) => c.name).join(", ") ||
-          "none"}
+        {(item.equipment_categories ?? []).map((c) => c.name).join(', ') ||
+          'none'}
       </p>
       {(item.properties?.length ?? 0) > 0 && (
         <p>
           <span className="Hightlight">Properties: </span>
-          {item.properties?.map((p) => p.name).join(", ")}
+          {item.properties?.map((p) => p.name).join(', ')}
         </p>
       )}
     </div>
-  );
+  )
 }

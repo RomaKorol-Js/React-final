@@ -1,17 +1,17 @@
-import type { ReactNode } from "react";
-import { Navigate, Outlet } from "react-router";
-import { useAuth } from "../../../Auth/hooks/useAuth";
+import type { ReactNode } from 'react'
+import { Navigate, Outlet } from 'react-router'
+import { useAuth } from '../../../Auth/hooks/useAuth'
 
 export function GuestRoute({ children }: { children?: ReactNode }) {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth()
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return <p>Loading...</p>
   }
 
   if (isAuthenticated) {
-    return <Navigate to="/monster" replace />;
+    return <Navigate to="/monster" replace />
   }
 
-  return children ? <>{children}</> : <Outlet />;
+  return children ? <>{children}</> : <Outlet />
 }

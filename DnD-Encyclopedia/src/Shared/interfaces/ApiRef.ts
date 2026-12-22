@@ -1,5 +1,5 @@
 export interface ApiRef {
-  index: string;
-  name: string;
-  url: string;
+  index: string
+  name: string
+  url: string
 }
