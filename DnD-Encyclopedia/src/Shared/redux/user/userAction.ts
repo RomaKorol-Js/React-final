@@ -1,5 +1,5 @@
 import type { PayloadAction } from '@reduxjs/toolkit'
-import type { AuthUser } from '../../../Auth/Api/authApi'
+import type { AuthUser } from '../../api/authApi'
 import { createSelector } from '@reduxjs/toolkit'
 
 const selectUserState = (state: { user: UserState }) => state.user

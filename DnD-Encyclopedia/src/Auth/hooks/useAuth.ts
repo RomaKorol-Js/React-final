@@ -19,7 +19,7 @@ import {
   type LoginUser,
   type CreateUser,
   logoutUser,
-} from '../Api/authApi'
+} from '../../Shared/api/authApi'
 
 function getErrorMessage(err: unknown, defaultMessage: string) {
   if (axios.isAxiosError(err)) {
@@ -54,8 +54,6 @@ export function useAuth() {
     try {
       const token = await loginUser(payload)
       dispatch(setToken(token))
-      const me = await getUserToken()
-      dispatch(setUserData(me))
     } catch (err) {
       dispatch(setUserError(getErrorMessage(err, 'fail to log in')))
       throw err
