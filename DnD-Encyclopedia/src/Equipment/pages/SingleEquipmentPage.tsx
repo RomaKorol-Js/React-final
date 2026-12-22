@@ -9,15 +9,20 @@ import EquipmentDetailsBoxComponent from '../components/EquipmentDetailsBoxCompo
 export default function SingleEquipmentPage() {
   const { index } = useParams()
   const [item, setItem] = useState<EquipmentDetail | null>(null)
-
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isAborted, setIsAborted] = useState(false)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   const controllerRef = useRef<AbortController | null>(null)
 
+  const handleRetry = () => {
+    setRetryCounter((prev) => prev + 1)
+  }
   const handleAbort = () => {
     controllerRef.current?.abort()
     setIsLoading(false)
+    setIsAborted(true)
   }
 
   useEffect(() => {
@@ -29,10 +34,12 @@ export default function SingleEquipmentPage() {
       .then((data) => {
         if (controller.signal.aborted) return
         setItem(data)
+        setIsAborted(false)
         setIsLoading(false)
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
+        setIsAborted(false)
         setIsLoading(false)
         setError(
           err instanceof Error ? err.message : 'Failed to load Equipment',
@@ -45,7 +52,7 @@ export default function SingleEquipmentPage() {
         controllerRef.current = null
       }
     }
-  }, [index])
+  }, [index, retryCounter])
 
   if (isLoading) {
     return (
@@ -57,7 +64,16 @@ export default function SingleEquipmentPage() {
       </section>
     )
   }
-
+  if (isAborted) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading was cancelled</p>
+        <button className="Basic-button" onClick={handleRetry}>
+          Retry
+        </button>
+      </section>
+    )
+  }
   if (error) {
     return (
       <section className="detail-page" role="alert">

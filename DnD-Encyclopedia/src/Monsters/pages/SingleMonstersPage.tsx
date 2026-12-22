@@ -11,12 +11,19 @@ export default function SingleMonstersPage() {
   const [item, setItem] = useState<MonsterDetail | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isAborted, setIsAborted] = useState(false)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   const controllerRef = useRef<AbortController | null>(null)
 
   const handleAbort = () => {
     controllerRef.current?.abort()
+    setIsAborted(true)
     setIsLoading(false)
+  }
+  const handleRetry = () => {
+    setRetryCounter((prev) => prev + 1)
+    console.log('retry')
   }
 
   useEffect(() => {
@@ -28,11 +35,13 @@ export default function SingleMonstersPage() {
       .then((data) => {
         if (controller.signal.aborted) return
         setItem(data)
+        setIsAborted(false)
         setIsLoading(false)
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
         setIsLoading(false)
+        setIsAborted(false)
         setError(err instanceof Error ? err.message : 'Failed to load monster')
       })
 
@@ -42,7 +51,7 @@ export default function SingleMonstersPage() {
         controllerRef.current = null
       }
     }
-  }, [index])
+  }, [index, retryCounter])
 
   if (isLoading) {
     return (
@@ -50,6 +59,17 @@ export default function SingleMonstersPage() {
         <p className="loading-handler">Loading...</p>
         <button className="Basic-button" onClick={handleAbort}>
           Stop loading
+        </button>
+      </section>
+    )
+  }
+
+  if (isAborted) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading was cancelled</p>
+        <button className="Basic-button" onClick={handleRetry}>
+          Retry
         </button>
       </section>
     )

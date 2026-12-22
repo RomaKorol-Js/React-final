@@ -9,15 +9,20 @@ import ClassSpellComponent from '../components/ClassSpellComponent'
 export default function SingleClassesPage() {
   const { index } = useParams()
   const [item, setItem] = useState<ClassDetail | null>(null)
-
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isAborted, setIsAboirted] = useState(false)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   const controllerRef = useRef<AbortController | null>(null)
 
+  const handleRetry = () => {
+    setRetryCounter((prev) => prev + 1)
+  }
   const handleAbort = () => {
     controllerRef.current?.abort()
     setIsLoading(false)
+    setIsAboirted(true)
   }
   useEffect(() => {
     const controller = new AbortController()
@@ -29,11 +34,13 @@ export default function SingleClassesPage() {
       .then((data) => {
         if (controller.signal.aborted) return
         setItem(data)
+        setIsAboirted(false)
         setIsLoading(false)
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
         setIsLoading(false)
+        setIsAboirted(false)
         setError(err instanceof Error ? err.message : 'Failed to load Class')
       })
     return () => {
@@ -42,7 +49,7 @@ export default function SingleClassesPage() {
         controllerRef.current = null
       }
     }
-  }, [index])
+  }, [index, retryCounter])
 
   if (isLoading) {
     return (
@@ -54,7 +61,16 @@ export default function SingleClassesPage() {
       </section>
     )
   }
-
+  if (isAborted) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading was cancelled</p>
+        <button className="Basic-button" onClick={handleRetry}>
+          Retry
+        </button>
+      </section>
+    )
+  }
   if (error) {
     return (
       <section className="detail-page" role="alert">

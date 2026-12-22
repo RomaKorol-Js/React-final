@@ -17,15 +17,21 @@ export default function ItemsPageListComponent<T extends ListItem>({
   fetcher,
 }: ItemsPageListComponentProps<T>) {
   const [items, setItems] = useState<T[]>([])
-
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isAborted, setIsAborted] = useState(false)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   const controllerRef = useRef<AbortController | null>(null)
+
+  const handleRetry = () => {
+    setRetryCounter((prev) => prev + 1)
+  }
 
   const handleAbort = () => {
     controllerRef.current?.abort()
     setIsLoading(false)
+    setIsAborted(true)
   }
   useEffect(() => {
     const controller = new AbortController()
@@ -35,10 +41,12 @@ export default function ItemsPageListComponent<T extends ListItem>({
       .then((data) => {
         setItems(data)
         setIsLoading(false)
+        setIsAborted(false)
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
         setIsLoading(false)
+        setIsAborted(false)
         setError(err instanceof Error ? err.message : 'Failed to load items')
       })
 
@@ -48,7 +56,7 @@ export default function ItemsPageListComponent<T extends ListItem>({
         controllerRef.current = null
       }
     }
-  }, [fetcher])
+  }, [fetcher, retryCounter])
 
   if (isLoading) {
     return (
@@ -56,6 +64,17 @@ export default function ItemsPageListComponent<T extends ListItem>({
         <p className="loading-handler">Loading...</p>
         <button className="Basic-button" onClick={handleAbort}>
           Stop loading
+        </button>
+      </section>
+    )
+  }
+
+  if (isAborted) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading was cancelled</p>
+        <button className="Basic-button" onClick={handleRetry}>
+          Retry
         </button>
       </section>
     )

@@ -11,12 +11,19 @@ export default function SingleSpellsPage() {
   const [item, setItem] = useState<SpellDetail | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [isAborted, setIsAborted] = useState(false)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   const controllerRef = useRef<AbortController | null>(null)
+
+  const handleRetry = () => {
+    setRetryCounter((prev) => prev + 1)
+  }
 
   const handleAbort = () => {
     controllerRef.current?.abort()
     setIsLoading(false)
+    setIsAborted(true)
   }
 
   useEffect(() => {
@@ -30,10 +37,12 @@ export default function SingleSpellsPage() {
         if (controller.signal.aborted) return
         setItem(data)
         setIsLoading(false)
+        setIsAborted(false)
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
         setIsLoading(false)
+        setIsAborted(false)
         setError(err instanceof Error ? err.message : 'Failed to load spell')
       })
 
@@ -43,7 +52,7 @@ export default function SingleSpellsPage() {
         controllerRef.current = null
       }
     }
-  }, [index])
+  }, [index, retryCounter])
 
   if (isLoading) {
     return (
@@ -55,7 +64,16 @@ export default function SingleSpellsPage() {
       </section>
     )
   }
-
+  if (isAborted) {
+    return (
+      <section aria-busy="true">
+        <p className="loading-handler">Loading was cancelled</p>
+        <button className="Basic-button" onClick={handleRetry}>
+          Retry
+        </button>
+      </section>
+    )
+  }
   if (error) {
     return (
       <section className="detail-page" role="alert">
