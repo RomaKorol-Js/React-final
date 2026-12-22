@@ -3,11 +3,7 @@ import SpellDescriptionComponent from './SpellDescriptionComponent'
 import SpellSlotsComponent from './SpellSlotsComponent'
 import SpellStatsComponent from './SpellStatsComponent'
 
-export default function SingleSpellView({
-  item,
-}: {
-  item: SpellDetail
-}) {
+export default function SingleSpellView({ item }: { item: SpellDetail }) {
   return (
     <section className="detail-page">
       <div className="detail-card">

@@ -28,7 +28,7 @@ export default function SingleClassesPage() {
     const controller = new AbortController()
     controllerRef.current = controller
 
-        if (!index) return
+    if (!index) return
 
     getClassDetail(index)
       .then((data) => {
